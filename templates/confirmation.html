@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card center">
+  <h1>Appointment Confirmed ✔</h1>
+  <p>Booking ID: <strong>#{{ appt.id }}</strong></p>
+  <p><strong>{{ appt.name }}</strong>, you are booked with {{ doctors[appt.doctor] }}</p>
+  <p>{{ appt.appt_date }} at {{ appt.appt_time }}</p>
+  <a class="btn" href="{{ url_for('book') }}">Book another</a>
+</div>
+{% endblock %}

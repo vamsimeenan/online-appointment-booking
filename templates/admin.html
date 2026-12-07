@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Appointments ({{ appts|length }})</h1>
+<div class="table-wrap">
+<table>
+  <tr><th>ID</th><th>Patient</th><th>Contact</th><th>Doctor</th><th>Date</th><th>Time</th><th></th></tr>
+  {% for a in appts %}
+  <tr>
+    <td>{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.email }}<br>{{ a.phone }}</td>
+    <td>{{ doctors[a.doctor] }}</td><td>{{ a.appt_date }}</td><td>{{ a.appt_time }}</td>
+    <td><form method="post" action="{{ url_for('cancel', appt_id=a.id) }}"
+              onsubmit="return confirm('Cancel this appointment?')">
+        <button class="danger">Cancel</button></form></td>
+  </tr>
+  {% else %}<tr><td colspan="7">No appointments yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

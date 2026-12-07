@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Book an Appointment</h1>
+<form method="post" class="card">
+  <label>Full name <input name="name" value="{{ form.get('name','') }}" required></label>
+  <label>Email <input type="email" name="email" value="{{ form.get('email','') }}" required></label>
+  <label>Phone (10 digits) <input name="phone" value="{{ form.get('phone','') }}" pattern="\d{10}" required></label>
+  <label>Doctor
+    <select name="doctor" id="doctor" required>
+      <option value="">Select doctor</option>
+      {% for key, label in doctors.items() %}
+      <option value="{{ key }}" {{ 'selected' if form.get('doctor') == key }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Date <input type="date" name="appt_date" id="date" min="{{ today }}" value="{{ form.get('appt_date','') }}" required></label>
+  <label>Time slot
+    <select name="appt_time" id="time" required><option value="">Choose doctor and date first</option></select>
+  </label>
+  <button type="submit">Book appointment</button>
+</form>
+<script>
+const doctor = document.getElementById("doctor"), date = document.getElementById("date"),
+      time = document.getElementById("time");
+async function loadSlots() {
+  if (!doctor.value || !date.value) return;
+  const res = await fetch(`/api/slots?doctor=${doctor.value}&date=${date.value}`);
+  const slots = await res.json();
+  time.innerHTML = slots.length
+    ? slots.map(s => `<option value="${s}">${s}</option>`).join("")
+    : '<option value="">No slots available</option>';
+}
+doctor.addEventListener("change", loadSlots);
+date.addEventListener("change", loadSlots);
+loadSlots();
+</script>
+{% endblock %}
